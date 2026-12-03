@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useRef, useState, type PointerEvent } from "react";
+import { useCallback, useRef, useState, type PointerEvent, type TouchEvent } from "react";
 import { useScrollUniverse } from "@/animations/useScrollUniverse";
 import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 import {
@@ -46,9 +46,19 @@ export function UniverseExperience() {
   });
 
   const handlePointerMove = (event: PointerEvent<HTMLDivElement>) => {
-    if (reducedMotion) return;
+    if (reducedMotion || event.pointerType === "touch") return;
     const x = (event.clientX / window.innerWidth) * 2 - 1;
     const y = -((event.clientY / window.innerHeight) * 2 - 1);
+    runtimeRef.current.pointerX = x;
+    runtimeRef.current.pointerY = y;
+  };
+
+  const handleTouchMove = (event: TouchEvent<HTMLDivElement>) => {
+    if (reducedMotion || event.touches.length === 0) return;
+    const touch = event.touches[0];
+    if (!touch) return;
+    const x = ((touch.clientX / window.innerWidth) * 2 - 1) * 0.45;
+    const y = -((touch.clientY / window.innerHeight) * 2 - 1) * 0.25;
     runtimeRef.current.pointerX = x;
     runtimeRef.current.pointerY = y;
   };
@@ -85,6 +95,7 @@ export function UniverseExperience() {
     <div
       ref={containerRef}
       onPointerMove={handlePointerMove}
+      onTouchMove={handleTouchMove}
       className={`relative overflow-x-clip transition-colors duration-700 ${surfaceClass}`}
     >
       <UniverseHeader
