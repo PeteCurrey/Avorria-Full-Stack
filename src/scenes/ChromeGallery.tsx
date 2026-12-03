@@ -17,9 +17,9 @@ const DAY_BG = new THREE.Color("#f3f6fa");
 const DUSK_BG = new THREE.Color("#0b132b");
 
 /**
- * Loads the Blender-authored Skyscraper Penthouse + Chicago Skyline world
- * (chicago_world.glb), adds a reflective penthouse gallery floor, and
- * transitions atmosphere/fog smoothly into the #0B132B Intelligence Space.
+ * Loads the textured Blender-authored Skyscraper Penthouse + Chicago Skyline
+ * (chicago_world.glb), configures seamless RepeatWrapping on all PBR maps,
+ * animates Chicago River water ripples, and illuminates skyline windows in Intelligence Space.
  */
 export function ChromeGallery({ runtimeRef }: ChromeGalleryProps) {
   const { scene } = useGLTF(WORLD_PATH);
@@ -28,16 +28,37 @@ export function ChromeGallery({ runtimeRef }: ChromeGalleryProps) {
   const floorMatRef = useRef<{ color: THREE.Color } | null>(null);
   const bgColor = useMemo(() => new THREE.Color("#f3f6fa"), []);
 
-  const worldClone = useMemo(() => {
+  const { worldClone, facadeMats, riverNormal } = useMemo(() => {
     const c = scene.clone(true);
+    const fMats = new Set<THREE.MeshStandardMaterial>();
+    let rNormal: THREE.Texture | null = null;
+
     c.traverse((obj) => {
       if (obj instanceof THREE.Mesh && obj.material instanceof THREE.MeshStandardMaterial) {
-        if (obj.name.includes("Glass") || obj.name.includes("River")) {
-          obj.material.envMapIntensity = 1.35;
+        const mat = obj.material;
+        [mat.map, mat.roughnessMap, mat.emissiveMap, mat.normalMap, mat.bumpMap].forEach((tex) => {
+          if (tex) {
+            tex.wrapS = THREE.RepeatWrapping;
+            tex.wrapT = THREE.RepeatWrapping;
+            tex.needsUpdate = true;
+          }
+        });
+        if (mat.name.includes("ChicagoGlassTower") || mat.name.includes("ChicagoObsidianTower")) {
+          mat.envMapIntensity = 1.35;
+          fMats.add(mat);
+        }
+        if (mat.name.includes("ChicagoRiver") && mat.normalMap) {
+          rNormal = mat.normalMap;
+          mat.envMapIntensity = 1.4;
         }
       }
     });
-    return c;
+
+    return {
+      worldClone: c,
+      facadeMats: Array.from(fMats),
+      riverNormal: rNormal as THREE.Texture | null,
+    };
   }, [scene]);
 
   useEffect(() => {
@@ -61,7 +82,7 @@ export function ChromeGallery({ runtimeRef }: ChromeGalleryProps) {
     const { progress, previewDiscipline } = runtimeRef.current;
     const effective =
       previewDiscipline === 3 ? 0.78 : previewDiscipline ? 0.0 : progress;
-    const intelFactor = Math.max(0, 1 - Math.abs(effective - 0.76) / 0.2);
+    const intelFactor = Math.max(0, 1 - Math.abs(effective - 0.76) / 0.22);
     const isDark = intelFactor > 0.4;
     const damp = Math.min(1, delta * 3.5);
 
@@ -75,6 +96,21 @@ export function ChromeGallery({ runtimeRef }: ChromeGalleryProps) {
         damp
       );
     }
+
+    // Animate Chicago River ripples
+    if (riverNormal) {
+      riverNormal.offset.y += delta * 0.04;
+    }
+
+    // Illuminate skyline windows during Intelligence Space dusk
+    const targetEmissive = 0.14 + intelFactor * 1.35;
+    for (const mat of facadeMats) {
+      mat.emissiveIntensity = THREE.MathUtils.lerp(
+        mat.emissiveIntensity,
+        targetEmissive,
+        damp
+      );
+    }
   });
 
   return (
@@ -84,7 +120,7 @@ export function ChromeGallery({ runtimeRef }: ChromeGalleryProps) {
       <group position={[0, -0.68, 0]}>
         <primitive object={worldClone} />
 
-        {/* Polished reflective penthouse gallery floor (scoped to penthouse bay) */}
+        {/* Polished reflective penthouse gallery floor */}
         <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.004, 0.8]}>
           <planeGeometry args={[12.5, 10.2]} />
           <MeshReflectorMaterial
