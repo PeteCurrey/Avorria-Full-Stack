@@ -2,16 +2,16 @@
 
 ## 1. Blender-to-GLB Workflow (Blender 4.5.17 LTS)
 
-1. **Master Scenes:** Store `.blend` master files in `assets/blend/`. Keep modifiers non-destructive until export.
+1. **Master Scenes:** Store `.blend` master files in `assets/blend/` (e.g., `assets/blend/living_form.blend` generated via `assets/scripts/build_living_form.py`). Use smooth shading, angle-limited bevels, and `WeightedNormal` (`keep_sharp=True`) for clean architectural silhouettes without excessive subdivision.
 2. **Pre-Export Audit:** Run `assets/scripts/audit_asset.py` headlessly to verify triangle counts, material count, and texture dimensions:
    ```bash
    /Applications/Blender.app/Contents/MacOS/Blender --background assets/blend/<name>.blend \
      --python assets/scripts/audit_asset.py
    ```
-3. **Production GLB Export:** Run `assets/scripts/export_glb.py` to export Draco-compressed `.glb` with WebP textures and optimised animations to `public/models/` (or `assets/exports/` for staging):
+3. **Production GLB Export:** Run `assets/scripts/export_glb.py` to export `.glb` to `public/models/` (use `--no-draco` for compact `< 200 KB` models to avoid external WASM decoder fetches):
    ```bash
    /Applications/Blender.app/Contents/MacOS/Blender --background assets/blend/<name>.blend \
-     --python assets/scripts/export_glb.py -- --out public/models/<name>.glb
+     --python assets/scripts/export_glb.py -- --out public/models/<name>.glb --no-draco
    ```
 4. **Lightweight Previews:** Render `.webp` previews using `BLENDER_WORKBENCH` or low-sample `BLENDER_EEVEE_NEXT` via `assets/scripts/render_webp_preview.py`:
    ```bash

@@ -29,10 +29,11 @@
 ## Architectural Decisions
 
 1. **Next.js 15 App Router + React 19:** Enables server-rendered editorial/SEO content by default while isolating interactive WebGL canvases into explicit `'use client'` boundaries.
-2. **Strict Separation of UI and 3D:** Ordinary UI lives in `src/components/`, while R3F scenes live in `src/scenes/` and are loaded via `next/dynamic(..., { ssr: false })`. Neither layer leaks implementation details into the other.
-3. **Tailwind CSS v4 + CSS Design Tokens:** Brand colors (`#FFFFFF`, `#F8F9FA`, `#0B132B`, `#1C2541`, `#0052FF`, `#FF5A1F`) are defined once in `src/styles/tokens.css` and mapped into Tailwind v4 via `@theme inline` in `src/app/globals.css`.
-4. **Dual-Engine Animation Discipline:** `motion` handles declarative React UI transitions; `gsap` + `ScrollTrigger` handles scroll choreography and 3D timeline control. No duplicate animation libraries are installed.
-5. **Hardware-Conscious Defaults:** `WEBGL_BUDGET` (`src/lib/webgl.ts`) enforces `dpr={[1, 1.5]}` and budget ceilings suitable for 8 GB RAM / 4 GB VRAM systems.
+2. **Strict Separation of UI, Fallback, and 3D:** Ordinary UI lives in `src/components/`, the lightweight fallback lives in `src/scenes/LivingFormFallback.tsx`, and Three.js/R3F scenes (`src/scenes/LivingFormCanvas.tsx`) are loaded asynchronously via `next/dynamic(..., { ssr: false })` in `src/scenes/LivingFormDynamic.tsx`, keeping initial First Load JS at `195 kB`.
+3. **Unified 3D Transformation & Interactive Previews:** `UniverseRuntimeState` (`src/lib/chapters.ts`) drives *The Living Form* across both GSAP `ScrollTrigger` chapters (`00`–`04`) and interactive opening-gallery discipline previews (`Digital Growth`, `Digital Experiences`, `Intelligent Systems`) inside a single `useFrame` loop.
+4. **Tailwind CSS v4 + CSS Design Tokens:** Brand colors (`#FFFFFF`, `#F8F9FA`, `#0B132B`, `#1C2541`, `#0052FF`, `#FF5A1F`) are defined once in `src/styles/tokens.css` and mapped into Tailwind v4 via `@theme inline` in `src/app/globals.css`.
+5. **Dual-Engine Animation Discipline:** `motion` handles declarative React UI transitions; `gsap` + `ScrollTrigger` handles scroll choreography. No duplicate animation libraries are installed.
+6. **Hardware-Conscious Defaults:** `WEBGL_BUDGET` (`src/lib/webgl.ts`) enforces `dpr={[1, 1.5]}` and budget ceilings suitable for 8 GB RAM / 4 GB VRAM systems.
 
 ## Future Expansion Considerations
 

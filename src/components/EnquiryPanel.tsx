@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion } from "motion/react";
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { AVORRIA_EASE, MOTION_TIMING } from "@/animations/presets";
 
 interface EnquiryPanelProps {
@@ -15,6 +15,9 @@ const DISCIPLINES = [
   "Intelligent Systems",
 ] as const;
 
+const FOCUSABLE_SELECTOR =
+  'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
 export function EnquiryPanel({ open, onClose }: EnquiryPanelProps) {
   const [selected, setSelected] = useState<string[]>(["Digital Experiences"]);
   const [name, setName] = useState("");
@@ -22,11 +25,54 @@ export function EnquiryPanel({ open, onClose }: EnquiryPanelProps) {
   const [brief, setBrief] = useState("");
   const [submitted, setSubmitted] = useState(false);
 
+  const panelRef = useRef<HTMLDivElement>(null);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const openerRef = useRef<HTMLElement | null>(null);
+  const wasOpenRef = useRef(false);
+
+  useEffect(() => {
+    if (open && !wasOpenRef.current) {
+      openerRef.current =
+        document.activeElement instanceof HTMLElement ? document.activeElement : null;
+      requestAnimationFrame(() => {
+        closeButtonRef.current?.focus();
+      });
+    } else if (!open && wasOpenRef.current) {
+      openerRef.current?.focus();
+      openerRef.current = null;
+    }
+    wasOpenRef.current = open;
+  }, [open]);
+
   useEffect(() => {
     if (!open) return;
+
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") onClose();
+      if (event.key === "Escape") {
+        event.preventDefault();
+        onClose();
+        return;
+      }
+      if (event.key !== "Tab") return;
+
+      const panel = panelRef.current;
+      if (!panel) return;
+      const focusables = Array.from(
+        panel.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR)
+      );
+      if (focusables.length === 0) return;
+
+      const first = focusables[0]!;
+      const last = focusables[focusables.length - 1]!;
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
     };
+
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [open, onClose]);
@@ -58,6 +104,7 @@ export function EnquiryPanel({ open, onClose }: EnquiryPanelProps) {
           onClick={onClose}
         >
           <motion.div
+            ref={panelRef}
             initial={{ x: "100%" }}
             animate={{ x: 0 }}
             exit={{ x: "100%" }}
@@ -71,9 +118,10 @@ export function EnquiryPanel({ open, onClose }: EnquiryPanelProps) {
                   Project Enquiry
                 </span>
                 <button
+                  ref={closeButtonRef}
                   type="button"
                   onClick={onClose}
-                  className="text-xs font-normal tracking-[0.16em] text-charcoal/70 uppercase hover:text-navy focus-visible:outline-2 focus-visible:outline-electric"
+                  className="text-xs font-normal tracking-[0.16em] text-charcoal/70 uppercase hover:text-navy focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-electric"
                 >
                   Close
                 </button>
@@ -103,14 +151,14 @@ export function EnquiryPanel({ open, onClose }: EnquiryPanelProps) {
                       )}&body=${encodeURIComponent(
                         `Name: ${name}\nEmail: ${email}\nDisciplines: ${selected.join(", ")}\n\nBrief:\n${brief}`
                       )}`}
-                      className="border border-electric bg-electric px-5 py-3 text-xs font-normal tracking-[0.16em] text-white uppercase"
+                      className="border border-electric bg-electric px-5 py-3 text-xs font-normal tracking-[0.16em] text-white uppercase focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-navy"
                     >
                       Open in Mail Client
                     </a>
                     <button
                       type="button"
                       onClick={() => setSubmitted(false)}
-                      className="border border-navy/20 px-5 py-3 text-xs font-normal tracking-[0.16em] text-navy uppercase"
+                      className="border border-navy/20 px-5 py-3 text-xs font-normal tracking-[0.16em] text-navy uppercase focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-electric"
                     >
                       Edit Brief
                     </button>
@@ -129,8 +177,9 @@ export function EnquiryPanel({ open, onClose }: EnquiryPanelProps) {
                           <button
                             key={item}
                             type="button"
+                            aria-pressed={active}
                             onClick={() => toggleDiscipline(item)}
-                            className={`border px-3.5 py-2 text-xs font-normal tracking-[0.08em] transition-colors ${
+                            className={`border px-3.5 py-2 text-xs font-normal tracking-[0.08em] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-electric ${
                               active
                                 ? "border-electric bg-electric text-white"
                                 : "border-navy/20 text-navy hover:border-navy"
@@ -198,7 +247,7 @@ export function EnquiryPanel({ open, onClose }: EnquiryPanelProps) {
 
                   <button
                     type="submit"
-                    className="w-full border border-navy bg-navy py-3.5 text-xs font-normal tracking-[0.18em] text-white uppercase transition-colors hover:border-electric hover:bg-electric"
+                    className="w-full border border-navy bg-navy py-3.5 text-xs font-normal tracking-[0.18em] text-white uppercase transition-colors hover:border-electric hover:bg-electric focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-electric"
                   >
                     Prepare Project Brief
                   </button>

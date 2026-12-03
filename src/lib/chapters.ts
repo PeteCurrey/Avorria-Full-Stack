@@ -1,10 +1,14 @@
 export type DisciplineChapter = 0 | 1 | 2 | 3 | 4;
 
+export type DisciplinePreviewId = 1 | 2 | 3;
+
 export interface UniverseRuntimeState {
   progress: number;
   chapter: DisciplineChapter;
   pointerX: number;
   pointerY: number;
+  previewDiscipline: DisciplinePreviewId | null;
+  hoverDiscipline: DisciplinePreviewId | null;
 }
 
 export interface ChapterSpec {

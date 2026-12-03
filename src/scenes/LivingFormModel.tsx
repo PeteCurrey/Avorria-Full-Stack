@@ -62,21 +62,46 @@ export function LivingFormModel({ runtimeRef, reducedMotion }: LivingFormModelPr
     const root = rootRef.current;
     if (!root) return;
 
-    const { progress, pointerX, pointerY } = runtimeRef.current;
+    const { progress, pointerX, pointerY, previewDiscipline, hoverDiscipline } =
+      runtimeRef.current;
     const damp = reducedMotion ? 1 : Math.min(1, delta * 4.5);
 
+    const previewTargetProgress =
+      previewDiscipline === 1
+        ? 0.3
+        : previewDiscipline === 2
+          ? 0.56
+          : previewDiscipline === 3
+            ? 0.8
+            : null;
+    const activeProgress = previewTargetProgress ?? progress;
+
     // Subtle pointer parallax + continuous architectural rotation
-    const targetRotY = progress * Math.PI * 1.45 + (reducedMotion ? 0 : pointerX * 0.28);
-    const targetRotX = (reducedMotion ? 0 : pointerY * 0.14) + Math.sin(progress * Math.PI) * 0.12;
+    const hoverRotBias = hoverDiscipline ? (hoverDiscipline - 2) * 0.18 : 0;
+    const targetRotY =
+      activeProgress * Math.PI * 1.45 +
+      hoverRotBias +
+      (reducedMotion ? 0 : pointerX * 0.28);
+    const targetRotX =
+      (reducedMotion ? 0 : pointerY * 0.14) + Math.sin(activeProgress * Math.PI) * 0.12;
     root.rotation.y = THREE.MathUtils.lerp(root.rotation.y, targetRotY, damp);
     root.rotation.x = THREE.MathUtils.lerp(root.rotation.x, targetRotX, damp);
 
     // Transformation 1: Digital Growth (peaks around progress ~0.30)
-    const growthPhase = Math.max(0, 1 - Math.abs(progress - 0.3) / 0.24);
+    const growthPhase = Math.max(
+      Math.max(0, 1 - Math.abs(activeProgress - 0.3) / 0.24),
+      hoverDiscipline === 1 && !previewDiscipline ? 0.35 : 0
+    );
     // Transformation 2: Digital Experiences (peaks around progress ~0.56)
-    const expPhase = Math.max(0, 1 - Math.abs(progress - 0.56) / 0.24);
+    const expPhase = Math.max(
+      Math.max(0, 1 - Math.abs(activeProgress - 0.56) / 0.24),
+      hoverDiscipline === 2 && !previewDiscipline ? 0.35 : 0
+    );
     // Transformation 3: Intelligent Systems (peaks around progress ~0.80)
-    const intelPhase = Math.max(0, 1 - Math.abs(progress - 0.8) / 0.22);
+    const intelPhase = Math.max(
+      Math.max(0, 1 - Math.abs(activeProgress - 0.8) / 0.22),
+      hoverDiscipline === 3 && !previewDiscipline ? 0.35 : 0
+    );
 
     if (parts.vec1) {
       parts.vec1.position.x = THREE.MathUtils.lerp(parts.vec1.position.x, 0.58 + growthPhase * 0.34, damp);
@@ -115,14 +140,14 @@ export function LivingFormModel({ runtimeRef, reducedMotion }: LivingFormModelPr
       }
     }
     if (parts.datum) {
-      const orbit = progress * Math.PI * 2;
+      const orbit = activeProgress * Math.PI * 2;
       const r = 0.8 + growthPhase * 0.24;
       parts.datum.position.x = THREE.MathUtils.lerp(parts.datum.position.x, Math.cos(orbit) * r, damp);
       parts.datum.position.y = THREE.MathUtils.lerp(parts.datum.position.y, Math.sin(orbit) * r * 0.6, damp);
     }
 
     // Subtle camera framing shift across chapters
-    const targetCamZ = 4.6 - expPhase * 0.45 + Math.max(0, progress - 0.85) * 2.2;
+    const targetCamZ = 4.6 - expPhase * 0.45 + Math.max(0, activeProgress - 0.85) * 2.2;
     const targetCamY = 0.25 + growthPhase * 0.35 - intelPhase * 0.2;
     camera.position.z = THREE.MathUtils.lerp(camera.position.z, targetCamZ, damp);
     camera.position.y = THREE.MathUtils.lerp(camera.position.y, targetCamY, damp);

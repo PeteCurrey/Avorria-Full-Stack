@@ -6,6 +6,7 @@ import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 import {
   AVORRIA_CHAPTERS,
   type DisciplineChapter,
+  type DisciplinePreviewId,
   type UniverseRuntimeState,
 } from "@/lib/chapters";
 import { LivingFormDynamic } from "@/scenes/LivingFormDynamic";
@@ -17,6 +18,8 @@ export function UniverseExperience() {
   const reducedMotion = usePrefersReducedMotion();
 
   const [activeChapter, setActiveChapter] = useState<DisciplineChapter>(0);
+  const [previewDiscipline, setPreviewDiscipline] =
+    useState<DisciplinePreviewId | null>(null);
   const [enquiryOpen, setEnquiryOpen] = useState(false);
 
   const runtimeRef = useRef<UniverseRuntimeState>({
@@ -24,10 +27,16 @@ export function UniverseExperience() {
     chapter: 0,
     pointerX: 0,
     pointerY: 0,
+    previewDiscipline: null,
+    hoverDiscipline: null,
   });
 
   const handleChapterChange = useCallback((chapter: DisciplineChapter) => {
     setActiveChapter(chapter);
+    if (chapter !== 0) {
+      runtimeRef.current.previewDiscipline = null;
+      setPreviewDiscipline(null);
+    }
   }, []);
 
   useScrollUniverse({
@@ -42,6 +51,16 @@ export function UniverseExperience() {
     const y = -((event.clientY / window.innerHeight) * 2 - 1);
     runtimeRef.current.pointerX = x;
     runtimeRef.current.pointerY = y;
+  };
+
+  const selectDisciplinePreview = (id: DisciplinePreviewId | null) => {
+    const next = previewDiscipline === id ? null : id;
+    runtimeRef.current.previewDiscipline = next;
+    setPreviewDiscipline(next);
+  };
+
+  const setDisciplineHover = (id: DisciplinePreviewId | null) => {
+    runtimeRef.current.hoverDiscipline = id;
   };
 
   const scrollToAnchor = (anchor: string) => {
@@ -86,7 +105,7 @@ export function UniverseExperience() {
               : "border-navy/10 bg-white"
         }`}
       >
-        <div className="h-[24vh] w-full overflow-hidden sm:h-[28vh] lg:h-[82vh]">
+        <div className="h-[20vh] w-full overflow-hidden sm:h-[24vh] lg:h-[82vh]">
           <LivingFormDynamic
             runtimeRef={runtimeRef}
             reducedMotion={reducedMotion}
@@ -150,11 +169,11 @@ export function UniverseExperience() {
               key={chapter.id}
               id={chapter.anchor}
               data-chapter={chapter.id}
-              className={`flex scroll-mt-[30vh] flex-col justify-center pt-[26vh] pb-12 lg:min-h-screen lg:max-w-[44vw] lg:scroll-mt-0 lg:py-28 ${
-                isOpening ? "min-h-[62vh]" : "min-h-[76vh]"
+              className={`flex scroll-mt-[28vh] flex-col justify-center pt-[22vh] pb-10 lg:min-h-screen lg:max-w-[44vw] lg:scroll-mt-0 lg:py-28 ${
+                isOpening ? "min-h-[64vh]" : "min-h-[76vh]"
               }`}
             >
-              <div className="space-y-6">
+              <div className="space-y-4 sm:space-y-6">
                 <p
                   className={`text-xs font-normal tracking-[0.22em] uppercase ${
                     isIntel ? "text-[#93C5FD]" : "text-electric"
@@ -174,51 +193,108 @@ export function UniverseExperience() {
                 )}
 
                 <p
-                  className={`max-w-lg text-base font-light leading-relaxed sm:text-lg ${
+                  className={`max-w-lg text-sm font-light leading-relaxed sm:text-lg ${
                     isIntel ? "text-white/80" : "text-charcoal/85"
                   }`}
                 >
                   {chapter.description}
                 </p>
 
-                <ul
-                  className={`space-y-3 border-t pt-6 text-sm font-light ${
-                    isIntel
-                      ? "border-white/15 text-white/85"
-                      : "border-navy/12 text-navy/90"
-                  }`}
-                >
-                  {chapter.pillars.map((pillar, idx) => (
-                    <li key={pillar} className="flex items-center justify-between gap-4">
-                      <span>{pillar}</span>
-                      <span
-                        className={`text-[11px] font-normal tracking-[0.16em] ${
-                          idx === 0 && !isOpening && !isClosing
-                            ? "text-accent"
-                            : isIntel
-                              ? "text-white/45"
-                              : "text-charcoal/45"
-                        }`}
-                      >
-                        0{idx + 1}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
+                {isOpening ? (
+                  <div className="border-t border-navy/12 pt-3">
+                    <ul className="divide-y divide-navy/8">
+                      {chapter.pillars.map((pillar, idx) => {
+                        const dId = (idx + 1) as DisciplinePreviewId;
+                        const isSelected = previewDiscipline === dId;
+                        return (
+                          <li key={pillar}>
+                            <button
+                              type="button"
+                              aria-pressed={isSelected}
+                              onClick={() => selectDisciplinePreview(dId)}
+                              onMouseEnter={() => setDisciplineHover(dId)}
+                              onMouseLeave={() => setDisciplineHover(null)}
+                              onFocus={() => setDisciplineHover(dId)}
+                              onBlur={() => setDisciplineHover(null)}
+                              className={`group flex min-h-[44px] w-full items-center justify-between gap-4 py-2 text-left text-sm font-light transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-electric ${
+                                isSelected
+                                  ? "border-l-2 border-electric pl-3 text-electric"
+                                  : "text-navy/90 hover:border-l-2 hover:border-navy/35 hover:pl-3"
+                              }`}
+                            >
+                              <span>{pillar}</span>
+                              <span
+                                className={`text-[11px] font-normal tracking-[0.16em] ${
+                                  isSelected
+                                    ? "text-electric"
+                                    : "text-charcoal/45 group-hover:text-navy"
+                                }`}
+                              >
+                                {isSelected ? "ACTIVE · 0" : "0"}
+                                {idx + 1}
+                              </span>
+                            </button>
+                          </li>
+                        );
+                      })}
+                    </ul>
+
+                    {previewDiscipline !== null && (
+                      <div className="mt-2 flex items-center justify-between border-t border-electric/20 pt-2 text-xs">
+                        <span className="font-light text-charcoal/75">
+                          Previewing 0{previewDiscipline} &mdash;{" "}
+                          {AVORRIA_CHAPTERS[previewDiscipline]?.title}
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() => selectDisciplinePreview(null)}
+                          className="font-normal tracking-[0.12em] text-electric uppercase hover:underline focus-visible:outline-2 focus-visible:outline-electric"
+                        >
+                          Reset Form
+                        </button>
+                      </div>
+                    )}
+                  </div>
+                ) : (
+                  <ul
+                    className={`space-y-3 border-t pt-6 text-sm font-light ${
+                      isIntel
+                        ? "border-white/15 text-white/85"
+                        : "border-navy/12 text-navy/90"
+                    }`}
+                  >
+                    {chapter.pillars.map((pillar, idx) => (
+                      <li key={pillar} className="flex items-center justify-between gap-4">
+                        <span>{pillar}</span>
+                        <span
+                          className={`text-[11px] font-normal tracking-[0.16em] ${
+                            idx === 0 && !isClosing
+                              ? "text-accent"
+                              : isIntel
+                                ? "text-white/45"
+                                : "text-charcoal/45"
+                          }`}
+                        >
+                          0{idx + 1}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
 
                 {isOpening && (
-                  <div className="flex flex-wrap items-center gap-4 pt-4">
+                  <div className="flex flex-wrap items-center gap-3 pt-2">
                     <button
                       type="button"
                       onClick={() => scrollToAnchor("digital-growth")}
-                      className="border border-navy bg-navy px-6 py-3 text-xs font-normal tracking-[0.18em] text-white uppercase transition-colors hover:border-electric hover:bg-electric"
+                      className="min-h-[44px] border border-navy bg-navy px-6 py-3 text-xs font-normal tracking-[0.18em] text-white uppercase transition-colors hover:border-electric hover:bg-electric focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-electric"
                     >
                       Explore Disciplines
                     </button>
                     <button
                       type="button"
                       onClick={() => setEnquiryOpen(true)}
-                      className="border border-navy/20 px-6 py-3 text-xs font-normal tracking-[0.18em] text-navy uppercase transition-colors hover:border-navy"
+                      className="min-h-[44px] border border-navy/20 px-6 py-3 text-xs font-normal tracking-[0.18em] text-navy uppercase transition-colors hover:border-navy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-electric"
                     >
                       Start a Project
                     </button>
@@ -230,7 +306,7 @@ export function UniverseExperience() {
                     <button
                       type="button"
                       onClick={() => setEnquiryOpen(true)}
-                      className="border border-electric bg-electric px-7 py-3.5 text-xs font-normal tracking-[0.18em] text-white uppercase transition-colors hover:border-navy hover:bg-navy"
+                      className="min-h-[44px] border border-electric bg-electric px-7 py-3.5 text-xs font-normal tracking-[0.18em] text-white uppercase transition-colors hover:border-navy hover:bg-navy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-electric"
                     >
                       Initiate Project Enquiry
                     </button>
