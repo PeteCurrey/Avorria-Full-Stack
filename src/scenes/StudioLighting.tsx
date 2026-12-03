@@ -3,48 +3,65 @@
 import { Environment, Lightformer } from "@react-three/drei";
 
 /**
- * Procedural studio lighting using Lightformers so chrome and glass materials
- * render with crisp architectural reflections without external HDRI network fetches.
+ * Full-surround procedural white-gallery studio lighting so metallic chrome
+ * and frosted glass surfaces reflect crisp architectural luminance rather than black void.
  */
 export function StudioLighting() {
   return (
     <>
-      <ambientLight intensity={0.45} />
-      <directionalLight position={[4, 6, 4]} intensity={1.35} color="#ffffff" />
-      <directionalLight position={[-4, -2, -3]} intensity={0.65} color="#dbeafe" />
+      <hemisphereLight args={["#ffffff", "#d8e2ef", 0.9]} />
+      <directionalLight position={[4, 6, 5]} intensity={1.45} color="#ffffff" />
+      <directionalLight position={[-5, 2, -4]} intensity={0.85} color="#dbeafe" />
 
       <Environment resolution={256} frames={1}>
+        {/* Gallery ceiling & surrounding softboxes */}
         <Lightformer
           form="rect"
-          intensity={2.4}
+          intensity={2.6}
           color="#ffffff"
-          position={[0, 5, 2]}
+          position={[0, 6, 0]}
           rotation={[Math.PI / 2, 0, 0]}
-          scale={[8, 4, 1]}
+          scale={[16, 16, 1]}
+        />
+        <Lightformer
+          form="rect"
+          intensity={1.9}
+          color="#f8f9fa"
+          position={[0, 0, 6]}
+          rotation={[0, Math.PI, 0]}
+          scale={[14, 10, 1]}
+        />
+        <Lightformer
+          form="rect"
+          intensity={2.0}
+          color="#f1f5f9"
+          position={[-6, 1, 0]}
+          rotation={[0, Math.PI / 2, 0]}
+          scale={[14, 10, 1]}
+        />
+        <Lightformer
+          form="rect"
+          intensity={1.8}
+          color="#e2e8f0"
+          position={[6, 1, 0]}
+          rotation={[0, -Math.PI / 2, 0]}
+          scale={[14, 10, 1]}
         />
         <Lightformer
           form="rect"
           intensity={1.6}
-          color="#f8f9fa"
-          position={[-5, 1, 2]}
-          rotation={[0, Math.PI / 2, 0]}
+          color="#0052ff"
+          position={[4, -2, -5]}
+          rotation={[0, 0, 0]}
           scale={[6, 4, 1]}
         />
         <Lightformer
-          form="rect"
-          intensity={1.4}
-          color="#0052ff"
-          position={[5, -1, -3]}
-          rotation={[0, -Math.PI / 2, 0]}
-          scale={[5, 3, 1]}
-        />
-        <Lightformer
           form="ring"
-          intensity={0.9}
-          color="#0b132b"
-          position={[0, -4, 0]}
+          intensity={1.1}
+          color="#e2e8f0"
+          position={[0, -5, 0]}
           rotation={[-Math.PI / 2, 0, 0]}
-          scale={[8, 8, 1]}
+          scale={[14, 14, 1]}
         />
       </Environment>
     </>

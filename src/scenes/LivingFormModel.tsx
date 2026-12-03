@@ -25,6 +25,11 @@ export function LivingFormModel({ runtimeRef, reducedMotion }: LivingFormModelPr
 
   const parts = useMemo(() => {
     const cloned = scene.clone(true);
+    cloned.traverse((obj) => {
+      if (obj instanceof THREE.Mesh && obj.material instanceof THREE.MeshStandardMaterial) {
+        obj.material.envMapIntensity = 1.45;
+      }
+    });
     return {
       cloned,
       core: cloned.getObjectByName("CoreMonolith") ?? null,
@@ -125,8 +130,15 @@ export function LivingFormModel({ runtimeRef, reducedMotion }: LivingFormModelPr
   });
 
   return (
-    <group ref={rootRef} rotation={[0.22, -0.48, 0.06]} scale={0.92}>
-      <primitive object={parts.cloned} />
+    <group>
+      <group ref={rootRef} rotation={[0.22, -0.48, 0.06]} scale={0.92}>
+        <primitive object={parts.cloned} />
+      </group>
+      {/* Subtle architectural datum ring grounding the sculpture in the gallery */}
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -1.26, 0]}>
+        <ringGeometry args={[1.18, 1.195, 64]} />
+        <meshBasicMaterial color="#0052ff" transparent opacity={0.22} side={THREE.DoubleSide} />
+      </mesh>
     </group>
   );
 }

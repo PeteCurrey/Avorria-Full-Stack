@@ -75,18 +75,68 @@ export function UniverseExperience() {
         onOpenEnquiry={() => setEnquiryOpen(true)}
       />
 
-      {/* Spatial Stage for The Living Form: dedicated top frame on mobile, fixed right half on desktop */}
+      {/* Spatial Stage for The Living Form: sticky compact frame on mobile, fixed right half on desktop */}
       <div
         aria-hidden="true"
-        className="pointer-events-none relative z-10 pt-16 lg:fixed lg:inset-y-0 lg:right-0 lg:flex lg:w-[52vw] lg:items-center lg:justify-center lg:pt-0 lg:pr-8"
+        className={`pointer-events-none sticky top-[65px] z-10 border-b transition-colors duration-700 lg:fixed lg:inset-y-0 lg:right-0 lg:flex lg:w-[52vw] lg:items-center lg:justify-center lg:border-b-0 lg:bg-transparent lg:pr-8 ${
+          isDarkSpace
+            ? "border-white/10 bg-navy"
+            : currentTheme === "laboratory"
+              ? "border-navy/10 bg-surface"
+              : "border-navy/10 bg-white"
+        }`}
       >
-        <div className="h-[38vh] w-full overflow-hidden sm:h-[44vh] lg:h-[82vh]">
+        <div className="h-[24vh] w-full overflow-hidden sm:h-[28vh] lg:h-[82vh]">
           <LivingFormDynamic
             runtimeRef={runtimeRef}
             reducedMotion={reducedMotion}
           />
         </div>
       </div>
+
+      {/* Desktop Spatial Chapter Rail */}
+      <aside
+        aria-label="Chapter progress"
+        className="fixed right-6 bottom-8 z-30 hidden flex-col items-end gap-2 lg:flex"
+      >
+        {AVORRIA_CHAPTERS.map((item) => {
+          const active = activeChapter === item.id;
+          return (
+            <button
+              key={item.id}
+              type="button"
+              onClick={() => scrollToAnchor(item.anchor)}
+              aria-label={`Jump to ${item.code} ${item.title}`}
+              className="group flex items-center gap-3 py-0.5 focus-visible:outline-2 focus-visible:outline-electric"
+            >
+              <span
+                className={`text-[10px] tracking-[0.18em] uppercase transition-opacity ${
+                  active
+                    ? isDarkSpace
+                      ? "text-white opacity-100"
+                      : "text-electric opacity-100"
+                    : isDarkSpace
+                      ? "text-white/50 opacity-0 group-hover:opacity-100"
+                      : "text-charcoal/60 opacity-0 group-hover:opacity-100"
+                }`}
+              >
+                {item.code}
+              </span>
+              <span
+                className={`block h-px transition-all duration-300 ${
+                  active
+                    ? isDarkSpace
+                      ? "w-7 bg-white"
+                      : "w-7 bg-electric"
+                    : isDarkSpace
+                      ? "w-3 bg-white/30 group-hover:w-5"
+                      : "w-3 bg-navy/25 group-hover:w-5"
+                }`}
+              />
+            </button>
+          );
+        })}
+      </aside>
 
       {/* Editorial Narrative & Three Capability Destinations */}
       <main className="relative z-20 mx-auto max-w-7xl px-6 sm:px-10">
@@ -100,14 +150,14 @@ export function UniverseExperience() {
               key={chapter.id}
               id={chapter.anchor}
               data-chapter={chapter.id}
-              className={`flex flex-col justify-center lg:min-h-screen lg:max-w-[44vw] lg:py-28 ${
-                isOpening ? "min-h-[58vh] py-10" : "min-h-[82vh] py-20"
+              className={`flex scroll-mt-[30vh] flex-col justify-center pt-[26vh] pb-12 lg:min-h-screen lg:max-w-[44vw] lg:scroll-mt-0 lg:py-28 ${
+                isOpening ? "min-h-[62vh]" : "min-h-[76vh]"
               }`}
             >
-              <div className="space-y-7">
+              <div className="space-y-6">
                 <p
                   className={`text-xs font-normal tracking-[0.22em] uppercase ${
-                    isIntel ? "text-electric" : "text-electric"
+                    isIntel ? "text-[#93C5FD]" : "text-electric"
                   }`}
                 >
                   {chapter.code} &mdash; {chapter.subtitle}

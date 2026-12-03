@@ -3,7 +3,7 @@
 import dynamic from "next/dynamic";
 import type { MutableRefObject } from "react";
 import type { UniverseRuntimeState } from "@/lib/chapters";
-import { LivingFormFallback } from "./LivingFormCanvas";
+import { LivingFormFallback } from "./LivingFormFallback";
 
 const LazyLivingFormCanvas = dynamic(() => import("./LivingFormCanvas"), {
   ssr: false,

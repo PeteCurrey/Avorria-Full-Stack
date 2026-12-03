@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion } from "motion/react";
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { AVORRIA_EASE, MOTION_TIMING } from "@/animations/presets";
 
 interface EnquiryPanelProps {
@@ -21,6 +21,15 @@ export function EnquiryPanel({ open, onClose }: EnquiryPanelProps) {
   const [email, setEmail] = useState("");
   const [brief, setBrief] = useState("");
   const [submitted, setSubmitted] = useState(false);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") onClose();
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [open, onClose]);
 
   const toggleDiscipline = (item: string) => {
     setSelected((prev) =>
@@ -46,12 +55,14 @@ export function EnquiryPanel({ open, onClose }: EnquiryPanelProps) {
           role="dialog"
           aria-modal="true"
           aria-labelledby="enquiry-title"
+          onClick={onClose}
         >
           <motion.div
             initial={{ x: "100%" }}
             animate={{ x: 0 }}
             exit={{ x: "100%" }}
             transition={{ duration: MOTION_TIMING.base, ease: AVORRIA_EASE }}
+            onClick={(e) => e.stopPropagation()}
             className="flex h-full w-full max-w-lg flex-col justify-between overflow-y-auto bg-white p-8 text-navy sm:p-12"
           >
             <div>
