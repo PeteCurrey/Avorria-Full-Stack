@@ -11,10 +11,13 @@ import {
 } from "@/lib/chapters";
 import { LivingFormDynamic } from "@/scenes/LivingFormDynamic";
 import { EnquiryPanel } from "./EnquiryPanel";
+import { LobbyCommercialSections } from "./LobbyCommercialSections";
+import { SiteFooter } from "./SiteFooter";
 import { UniverseHeader } from "./UniverseHeader";
 
 export function UniverseExperience() {
   const containerRef = useRef<HTMLDivElement>(null);
+  const galleryRef = useRef<HTMLDivElement>(null);
   const reducedMotion = usePrefersReducedMotion();
 
   const [activeChapter, setActiveChapter] = useState<DisciplineChapter>(0);
@@ -40,7 +43,7 @@ export function UniverseExperience() {
   }, []);
 
   useScrollUniverse({
-    containerRef,
+    containerRef: galleryRef,
     runtimeRef,
     onChapterChange: handleChapterChange,
   });
@@ -105,22 +108,188 @@ export function UniverseExperience() {
         onOpenEnquiry={() => setEnquiryOpen(true)}
       />
 
-      {/* Spatial Stage for The Living Form: sticky compact frame on mobile, fixed right half on desktop */}
-      <div
-        aria-hidden="true"
-        className={`pointer-events-none sticky top-[65px] z-10 border-b transition-colors duration-700 lg:fixed lg:inset-y-0 lg:right-0 lg:flex lg:w-[52vw] lg:items-center lg:justify-center lg:border-b-0 lg:bg-transparent lg:pr-8 ${
-          isDarkSpace
-            ? "border-white/10 bg-navy"
-            : currentTheme === "laboratory"
-              ? "border-navy/10 bg-surface"
-              : "border-navy/10 bg-white"
-        }`}
-      >
-        <div className="h-[20vh] w-full overflow-hidden sm:h-[24vh] lg:h-[82vh]">
-          <LivingFormDynamic
-            runtimeRef={runtimeRef}
-            reducedMotion={reducedMotion}
-          />
+      {/* Chrome Gallery & 5-Chapter Spatial Living Form Region */}
+      <div ref={galleryRef} className="relative">
+        <div className="mx-auto max-w-7xl lg:grid lg:grid-cols-12 lg:gap-8">
+          {/* Spatial Stage: sticky compact top on mobile, sticky right column on desktop */}
+          <div
+            aria-hidden="true"
+            className={`pointer-events-none sticky top-[65px] z-10 border-b transition-colors duration-700 lg:order-2 lg:col-span-7 lg:top-0 lg:flex lg:h-screen lg:items-center lg:justify-center lg:border-b-0 lg:bg-transparent ${
+              isDarkSpace
+                ? "border-white/10 bg-navy"
+                : currentTheme === "laboratory"
+                  ? "border-navy/10 bg-surface"
+                  : "border-navy/10 bg-white"
+            }`}
+          >
+            <div className="h-[20vh] w-full overflow-hidden sm:h-[24vh] lg:h-[84vh]">
+              <LivingFormDynamic
+                runtimeRef={runtimeRef}
+                reducedMotion={reducedMotion}
+              />
+            </div>
+          </div>
+
+          {/* Editorial Narrative & Three Capability Destinations */}
+          <div className="relative z-20 px-6 sm:px-10 lg:order-1 lg:col-span-5 lg:pr-0">
+            {AVORRIA_CHAPTERS.map((chapter) => {
+              const isOpening = chapter.id === 0;
+              const isClosing = chapter.id === 4;
+              const isIntel = chapter.theme === "intelligence";
+
+              return (
+                <section
+                  key={chapter.id}
+                  id={chapter.anchor}
+                  data-chapter={chapter.id}
+                  className={`flex scroll-mt-[28vh] flex-col justify-center pt-[22vh] pb-10 lg:min-h-screen lg:scroll-mt-0 lg:py-28 ${
+                    isOpening ? "min-h-[64vh]" : "min-h-[76vh]"
+                  }`}
+                >
+                  <div className="space-y-4 sm:space-y-6">
+                    <p
+                      className={`text-xs font-normal tracking-[0.22em] uppercase ${
+                        isIntel ? "text-[#93C5FD]" : "text-electric"
+                      }`}
+                    >
+                      {chapter.code} &mdash; {chapter.subtitle}
+                    </p>
+
+                    {isOpening ? (
+                      <h1 className="text-4xl font-extralight leading-[1.06] tracking-tight sm:text-6xl lg:text-[4rem]">
+                        {chapter.title}
+                      </h1>
+                    ) : (
+                      <h2 className="text-3xl font-extralight leading-[1.1] tracking-tight sm:text-5xl">
+                        {chapter.title}
+                      </h2>
+                    )}
+
+                    <p
+                      className={`max-w-lg text-sm font-light leading-relaxed sm:text-lg ${
+                        isIntel ? "text-white/80" : "text-charcoal/85"
+                      }`}
+                    >
+                      {chapter.description}
+                    </p>
+
+                    {isOpening ? (
+                      <div className="border-t border-navy/12 pt-3">
+                        <ul className="divide-y divide-navy/8">
+                          {chapter.pillars.map((pillar, idx) => {
+                            const dId = (idx + 1) as DisciplinePreviewId;
+                            const isSelected = previewDiscipline === dId;
+                            return (
+                              <li key={pillar}>
+                                <button
+                                  type="button"
+                                  aria-pressed={isSelected}
+                                  onClick={() => selectDisciplinePreview(dId)}
+                                  onMouseEnter={() => setDisciplineHover(dId)}
+                                  onMouseLeave={() => setDisciplineHover(null)}
+                                  onFocus={() => setDisciplineHover(dId)}
+                                  onBlur={() => setDisciplineHover(null)}
+                                  className={`group flex min-h-[44px] w-full items-center justify-between gap-4 py-2 text-left text-sm font-light transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-electric ${
+                                    isSelected
+                                      ? "border-l-2 border-electric pl-3 text-electric"
+                                      : "text-navy/90 hover:border-l-2 hover:border-navy/35 hover:pl-3"
+                                  }`}
+                                >
+                                  <span>{pillar}</span>
+                                  <span
+                                    className={`text-[11px] font-normal tracking-[0.16em] ${
+                                      isSelected
+                                        ? "text-electric"
+                                        : "text-charcoal/45 group-hover:text-navy"
+                                    }`}
+                                  >
+                                    {isSelected ? "ACTIVE · 0" : "0"}
+                                    {idx + 1}
+                                  </span>
+                                </button>
+                              </li>
+                            );
+                          })}
+                        </ul>
+
+                        {previewDiscipline !== null && (
+                          <div className="mt-2 flex items-center justify-between border-t border-electric/20 pt-2 text-xs">
+                            <span className="font-light text-charcoal/75">
+                              Previewing 0{previewDiscipline} &mdash;{" "}
+                              {AVORRIA_CHAPTERS[previewDiscipline]?.title}
+                            </span>
+                            <button
+                              type="button"
+                              onClick={() => selectDisciplinePreview(null)}
+                              className="font-normal tracking-[0.12em] text-electric uppercase hover:underline focus-visible:outline-2 focus-visible:outline-electric"
+                            >
+                              Reset Form
+                            </button>
+                          </div>
+                        )}
+                      </div>
+                    ) : (
+                      <ul
+                        className={`space-y-3 border-t pt-6 text-sm font-light ${
+                          isIntel
+                            ? "border-white/15 text-white/85"
+                            : "border-navy/12 text-navy/90"
+                        }`}
+                      >
+                        {chapter.pillars.map((pillar, idx) => (
+                          <li key={pillar} className="flex items-center justify-between gap-4">
+                            <span>{pillar}</span>
+                            <span
+                              className={`text-[11px] font-normal tracking-[0.16em] ${
+                                idx === 0 && !isClosing
+                                  ? "text-accent"
+                                  : isIntel
+                                    ? "text-white/45"
+                                    : "text-charcoal/45"
+                              }`}
+                            >
+                              0{idx + 1}
+                            </span>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+
+                    {isOpening && (
+                      <div className="flex flex-wrap items-center gap-3 pt-2">
+                        <button
+                          type="button"
+                          onClick={() => scrollToAnchor("digital-growth")}
+                          className="min-h-[44px] border border-navy bg-navy px-6 py-3 text-xs font-normal tracking-[0.18em] text-white uppercase transition-colors hover:border-electric hover:bg-electric focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-electric"
+                        >
+                          Explore Disciplines
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setEnquiryOpen(true)}
+                          className="min-h-[44px] border border-navy/20 px-6 py-3 text-xs font-normal tracking-[0.18em] text-navy uppercase transition-colors hover:border-navy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-electric"
+                        >
+                          Start a Project
+                        </button>
+                      </div>
+                    )}
+
+                    {isClosing && (
+                      <div className="pt-4">
+                        <button
+                          type="button"
+                          onClick={() => setEnquiryOpen(true)}
+                          className="min-h-[44px] border border-electric bg-electric px-7 py-3.5 text-xs font-normal tracking-[0.18em] text-white uppercase transition-colors hover:border-navy hover:bg-navy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-electric"
+                        >
+                          Initiate Project Enquiry
+                        </button>
+                      </div>
+                    )}
+                  </div>
+                </section>
+              );
+            })}
+          </div>
         </div>
       </div>
 
@@ -168,177 +337,12 @@ export function UniverseExperience() {
         })}
       </aside>
 
-      {/* Editorial Narrative & Three Capability Destinations */}
-      <main className="relative z-20 mx-auto max-w-7xl px-6 sm:px-10">
-        {AVORRIA_CHAPTERS.map((chapter) => {
-          const isOpening = chapter.id === 0;
-          const isClosing = chapter.id === 4;
-          const isIntel = chapter.theme === "intelligence";
-
-          return (
-            <section
-              key={chapter.id}
-              id={chapter.anchor}
-              data-chapter={chapter.id}
-              className={`flex scroll-mt-[28vh] flex-col justify-center pt-[22vh] pb-10 lg:min-h-screen lg:max-w-[44vw] lg:scroll-mt-0 lg:py-28 ${
-                isOpening ? "min-h-[64vh]" : "min-h-[76vh]"
-              }`}
-            >
-              <div className="space-y-4 sm:space-y-6">
-                <p
-                  className={`text-xs font-normal tracking-[0.22em] uppercase ${
-                    isIntel ? "text-[#93C5FD]" : "text-electric"
-                  }`}
-                >
-                  {chapter.code} &mdash; {chapter.subtitle}
-                </p>
-
-                {isOpening ? (
-                  <h1 className="text-4xl font-extralight leading-[1.06] tracking-tight sm:text-6xl lg:text-[4.25rem]">
-                    {chapter.title}
-                  </h1>
-                ) : (
-                  <h2 className="text-3xl font-extralight leading-[1.1] tracking-tight sm:text-5xl">
-                    {chapter.title}
-                  </h2>
-                )}
-
-                <p
-                  className={`max-w-lg text-sm font-light leading-relaxed sm:text-lg ${
-                    isIntel ? "text-white/80" : "text-charcoal/85"
-                  }`}
-                >
-                  {chapter.description}
-                </p>
-
-                {isOpening ? (
-                  <div className="border-t border-navy/12 pt-3">
-                    <ul className="divide-y divide-navy/8">
-                      {chapter.pillars.map((pillar, idx) => {
-                        const dId = (idx + 1) as DisciplinePreviewId;
-                        const isSelected = previewDiscipline === dId;
-                        return (
-                          <li key={pillar}>
-                            <button
-                              type="button"
-                              aria-pressed={isSelected}
-                              onClick={() => selectDisciplinePreview(dId)}
-                              onMouseEnter={() => setDisciplineHover(dId)}
-                              onMouseLeave={() => setDisciplineHover(null)}
-                              onFocus={() => setDisciplineHover(dId)}
-                              onBlur={() => setDisciplineHover(null)}
-                              className={`group flex min-h-[44px] w-full items-center justify-between gap-4 py-2 text-left text-sm font-light transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-electric ${
-                                isSelected
-                                  ? "border-l-2 border-electric pl-3 text-electric"
-                                  : "text-navy/90 hover:border-l-2 hover:border-navy/35 hover:pl-3"
-                              }`}
-                            >
-                              <span>{pillar}</span>
-                              <span
-                                className={`text-[11px] font-normal tracking-[0.16em] ${
-                                  isSelected
-                                    ? "text-electric"
-                                    : "text-charcoal/45 group-hover:text-navy"
-                                }`}
-                              >
-                                {isSelected ? "ACTIVE · 0" : "0"}
-                                {idx + 1}
-                              </span>
-                            </button>
-                          </li>
-                        );
-                      })}
-                    </ul>
-
-                    {previewDiscipline !== null && (
-                      <div className="mt-2 flex items-center justify-between border-t border-electric/20 pt-2 text-xs">
-                        <span className="font-light text-charcoal/75">
-                          Previewing 0{previewDiscipline} &mdash;{" "}
-                          {AVORRIA_CHAPTERS[previewDiscipline]?.title}
-                        </span>
-                        <button
-                          type="button"
-                          onClick={() => selectDisciplinePreview(null)}
-                          className="font-normal tracking-[0.12em] text-electric uppercase hover:underline focus-visible:outline-2 focus-visible:outline-electric"
-                        >
-                          Reset Form
-                        </button>
-                      </div>
-                    )}
-                  </div>
-                ) : (
-                  <ul
-                    className={`space-y-3 border-t pt-6 text-sm font-light ${
-                      isIntel
-                        ? "border-white/15 text-white/85"
-                        : "border-navy/12 text-navy/90"
-                    }`}
-                  >
-                    {chapter.pillars.map((pillar, idx) => (
-                      <li key={pillar} className="flex items-center justify-between gap-4">
-                        <span>{pillar}</span>
-                        <span
-                          className={`text-[11px] font-normal tracking-[0.16em] ${
-                            idx === 0 && !isClosing
-                              ? "text-accent"
-                              : isIntel
-                                ? "text-white/45"
-                                : "text-charcoal/45"
-                          }`}
-                        >
-                          0{idx + 1}
-                        </span>
-                      </li>
-                    ))}
-                  </ul>
-                )}
-
-                {isOpening && (
-                  <div className="flex flex-wrap items-center gap-3 pt-2">
-                    <button
-                      type="button"
-                      onClick={() => scrollToAnchor("digital-growth")}
-                      className="min-h-[44px] border border-navy bg-navy px-6 py-3 text-xs font-normal tracking-[0.18em] text-white uppercase transition-colors hover:border-electric hover:bg-electric focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-electric"
-                    >
-                      Explore Disciplines
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setEnquiryOpen(true)}
-                      className="min-h-[44px] border border-navy/20 px-6 py-3 text-xs font-normal tracking-[0.18em] text-navy uppercase transition-colors hover:border-navy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-electric"
-                    >
-                      Start a Project
-                    </button>
-                  </div>
-                )}
-
-                {isClosing && (
-                  <div className="pt-4">
-                    <button
-                      type="button"
-                      onClick={() => setEnquiryOpen(true)}
-                      className="min-h-[44px] border border-electric bg-electric px-7 py-3.5 text-xs font-normal tracking-[0.18em] text-white uppercase transition-colors hover:border-navy hover:bg-navy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-electric"
-                    >
-                      Initiate Project Enquiry
-                    </button>
-                  </div>
-                )}
-              </div>
-            </section>
-          );
-        })}
-
-        <footer
-          className={`flex flex-wrap items-center justify-between gap-4 border-t py-10 text-xs font-light ${
-            isDarkSpace
-              ? "border-white/15 text-white/60"
-              : "border-navy/10 text-charcoal/60"
-          }`}
-        >
-          <span>Avorria &mdash; Digital Growth, Digital Experiences, Intelligent Systems</span>
-          <span>Work Sans &middot; WebGL2 / R3F</span>
-        </footer>
+      {/* Complete Lobby Commercial Journey */}
+      <main>
+        <LobbyCommercialSections onOpenEnquiry={() => setEnquiryOpen(true)} />
       </main>
+
+      <SiteFooter />
 
       <EnquiryPanel open={enquiryOpen} onClose={() => setEnquiryOpen(false)} />
     </div>
