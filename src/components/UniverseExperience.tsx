@@ -1,0 +1,209 @@
+"use client";
+
+import { useCallback, useRef, useState, type PointerEvent } from "react";
+import { useScrollUniverse } from "@/animations/useScrollUniverse";
+import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
+import {
+  AVORRIA_CHAPTERS,
+  type DisciplineChapter,
+  type UniverseRuntimeState,
+} from "@/lib/chapters";
+import { LivingFormDynamic } from "@/scenes/LivingFormDynamic";
+import { EnquiryPanel } from "./EnquiryPanel";
+import { UniverseHeader } from "./UniverseHeader";
+
+export function UniverseExperience() {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const reducedMotion = usePrefersReducedMotion();
+
+  const [activeChapter, setActiveChapter] = useState<DisciplineChapter>(0);
+  const [enquiryOpen, setEnquiryOpen] = useState(false);
+
+  const runtimeRef = useRef<UniverseRuntimeState>({
+    progress: 0,
+    chapter: 0,
+    pointerX: 0,
+    pointerY: 0,
+  });
+
+  const handleChapterChange = useCallback((chapter: DisciplineChapter) => {
+    setActiveChapter(chapter);
+  }, []);
+
+  useScrollUniverse({
+    containerRef,
+    runtimeRef,
+    onChapterChange: handleChapterChange,
+  });
+
+  const handlePointerMove = (event: PointerEvent<HTMLDivElement>) => {
+    if (reducedMotion) return;
+    const x = (event.clientX / window.innerWidth) * 2 - 1;
+    const y = -((event.clientY / window.innerHeight) * 2 - 1);
+    runtimeRef.current.pointerX = x;
+    runtimeRef.current.pointerY = y;
+  };
+
+  const scrollToAnchor = (anchor: string) => {
+    const target = document.getElementById(anchor);
+    if (target) {
+      target.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth" });
+    }
+  };
+
+  const currentChapterSpec = AVORRIA_CHAPTERS[activeChapter] ?? AVORRIA_CHAPTERS[0]!;
+  const currentTheme = currentChapterSpec.theme;
+  const isDarkSpace = currentTheme === "intelligence";
+
+  const surfaceClass =
+    currentTheme === "intelligence"
+      ? "bg-navy text-white"
+      : currentTheme === "laboratory"
+        ? "bg-surface text-navy"
+        : "bg-white text-navy";
+
+  return (
+    <div
+      ref={containerRef}
+      onPointerMove={handlePointerMove}
+      className={`relative overflow-x-clip transition-colors duration-700 ${surfaceClass}`}
+    >
+      <UniverseHeader
+        activeChapter={activeChapter}
+        isDarkSpace={isDarkSpace}
+        onNavigate={scrollToAnchor}
+        onOpenEnquiry={() => setEnquiryOpen(true)}
+      />
+
+      {/* Spatial Stage for The Living Form: dedicated top frame on mobile, fixed right half on desktop */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none relative z-10 pt-16 lg:fixed lg:inset-y-0 lg:right-0 lg:flex lg:w-[52vw] lg:items-center lg:justify-center lg:pt-0 lg:pr-8"
+      >
+        <div className="h-[38vh] w-full overflow-hidden sm:h-[44vh] lg:h-[82vh]">
+          <LivingFormDynamic
+            runtimeRef={runtimeRef}
+            reducedMotion={reducedMotion}
+          />
+        </div>
+      </div>
+
+      {/* Editorial Narrative & Three Capability Destinations */}
+      <main className="relative z-20 mx-auto max-w-7xl px-6 sm:px-10">
+        {AVORRIA_CHAPTERS.map((chapter) => {
+          const isOpening = chapter.id === 0;
+          const isClosing = chapter.id === 4;
+          const isIntel = chapter.theme === "intelligence";
+
+          return (
+            <section
+              key={chapter.id}
+              id={chapter.anchor}
+              data-chapter={chapter.id}
+              className={`flex flex-col justify-center lg:min-h-screen lg:max-w-[44vw] lg:py-28 ${
+                isOpening ? "min-h-[58vh] py-10" : "min-h-[82vh] py-20"
+              }`}
+            >
+              <div className="space-y-7">
+                <p
+                  className={`text-xs font-normal tracking-[0.22em] uppercase ${
+                    isIntel ? "text-electric" : "text-electric"
+                  }`}
+                >
+                  {chapter.code} &mdash; {chapter.subtitle}
+                </p>
+
+                {isOpening ? (
+                  <h1 className="text-4xl font-extralight leading-[1.06] tracking-tight sm:text-6xl lg:text-[4.25rem]">
+                    {chapter.title}
+                  </h1>
+                ) : (
+                  <h2 className="text-3xl font-extralight leading-[1.1] tracking-tight sm:text-5xl">
+                    {chapter.title}
+                  </h2>
+                )}
+
+                <p
+                  className={`max-w-lg text-base font-light leading-relaxed sm:text-lg ${
+                    isIntel ? "text-white/80" : "text-charcoal/85"
+                  }`}
+                >
+                  {chapter.description}
+                </p>
+
+                <ul
+                  className={`space-y-3 border-t pt-6 text-sm font-light ${
+                    isIntel
+                      ? "border-white/15 text-white/85"
+                      : "border-navy/12 text-navy/90"
+                  }`}
+                >
+                  {chapter.pillars.map((pillar, idx) => (
+                    <li key={pillar} className="flex items-center justify-between gap-4">
+                      <span>{pillar}</span>
+                      <span
+                        className={`text-[11px] font-normal tracking-[0.16em] ${
+                          idx === 0 && !isOpening && !isClosing
+                            ? "text-accent"
+                            : isIntel
+                              ? "text-white/45"
+                              : "text-charcoal/45"
+                        }`}
+                      >
+                        0{idx + 1}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+
+                {isOpening && (
+                  <div className="flex flex-wrap items-center gap-4 pt-4">
+                    <button
+                      type="button"
+                      onClick={() => scrollToAnchor("digital-growth")}
+                      className="border border-navy bg-navy px-6 py-3 text-xs font-normal tracking-[0.18em] text-white uppercase transition-colors hover:border-electric hover:bg-electric"
+                    >
+                      Explore Disciplines
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setEnquiryOpen(true)}
+                      className="border border-navy/20 px-6 py-3 text-xs font-normal tracking-[0.18em] text-navy uppercase transition-colors hover:border-navy"
+                    >
+                      Start a Project
+                    </button>
+                  </div>
+                )}
+
+                {isClosing && (
+                  <div className="pt-4">
+                    <button
+                      type="button"
+                      onClick={() => setEnquiryOpen(true)}
+                      className="border border-electric bg-electric px-7 py-3.5 text-xs font-normal tracking-[0.18em] text-white uppercase transition-colors hover:border-navy hover:bg-navy"
+                    >
+                      Initiate Project Enquiry
+                    </button>
+                  </div>
+                )}
+              </div>
+            </section>
+          );
+        })}
+
+        <footer
+          className={`flex flex-wrap items-center justify-between gap-4 border-t py-10 text-xs font-light ${
+            isDarkSpace
+              ? "border-white/15 text-white/60"
+              : "border-navy/10 text-charcoal/60"
+          }`}
+        >
+          <span>Avorria &mdash; Digital Growth, Digital Experiences, Intelligent Systems</span>
+          <span>Work Sans &middot; WebGL2 / R3F</span>
+        </footer>
+      </main>
+
+      <EnquiryPanel open={enquiryOpen} onClose={() => setEnquiryOpen(false)} />
+    </div>
+  );
+}

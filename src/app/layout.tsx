@@ -4,7 +4,7 @@ import "./globals.css";
 
 const workSans = Work_Sans({
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600"],
+  weight: ["200", "300", "400", "500"],
   variable: "--font-work-sans",
   display: "swap",
 });
@@ -12,7 +12,7 @@ const workSans = Work_Sans({
 export const metadata: Metadata = {
   title: "Avorria — The Immersive Digital Universe",
   description:
-    "Avorria technical foundation: Next.js App Router, React Three Fiber, Motion, and GSAP.",
+    "Avorria is a creative technology company delivering Digital Growth, Digital Experiences, and Intelligent Systems.",
 };
 
 export default function RootLayout({
