@@ -12,7 +12,8 @@ interface LivingFormModelProps {
 }
 
 const MODEL_PATH = "/models/living_form_chrome.glb";
-const LOOK_AT_TARGET = new THREE.Vector3(0, 0.85, 0);
+const DESKTOP_LOOK_AT = new THREE.Vector3(-1.05, 0.92, 0);
+const MOBILE_LOOK_AT = new THREE.Vector3(0, 0.92, 0);
 
 /**
  * Renders the liquid-chrome Living Form sculpture with glTF morph targets
@@ -20,7 +21,7 @@ const LOOK_AT_TARGET = new THREE.Vector3(0, 0.85, 0);
  */
 export function LivingFormModel({ runtimeRef, reducedMotion }: LivingFormModelProps) {
   const { scene } = useGLTF(MODEL_PATH);
-  const { camera } = useThree();
+  const { camera, size } = useThree();
   const rootRef = useRef<THREE.Group>(null);
 
   const { cloned, sculptureMesh } = useMemo(() => {
@@ -33,8 +34,8 @@ export function LivingFormModel({ runtimeRef, reducedMotion }: LivingFormModelPr
           chromeMesh = obj;
           if (obj.material instanceof THREE.MeshStandardMaterial) {
             obj.material.metalness = 1.0;
-            obj.material.roughness = 0.055;
-            obj.material.envMapIntensity = 1.75;
+            obj.material.roughness = 0.04;
+            obj.material.envMapIntensity = 1.15;
           }
         }
       }
@@ -125,7 +126,7 @@ export function LivingFormModel({ runtimeRef, reducedMotion }: LivingFormModelPr
     camera.position.x = THREE.MathUtils.lerp(camera.position.x, baseCamX + ptrX, damp);
     camera.position.y = THREE.MathUtils.lerp(camera.position.y, baseCamY + ptrY, damp);
     camera.position.z = THREE.MathUtils.lerp(camera.position.z, baseCamZ, damp);
-    camera.lookAt(LOOK_AT_TARGET);
+    camera.lookAt(size.width >= 1024 ? DESKTOP_LOOK_AT : MOBILE_LOOK_AT);
   });
 
   return (

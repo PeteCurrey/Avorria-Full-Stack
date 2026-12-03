@@ -110,28 +110,28 @@ export function UniverseExperience() {
 
       {/* Chrome Gallery & 5-Chapter Spatial Living Form Region */}
       <div ref={galleryRef} className="relative">
-        <div className="mx-auto max-w-7xl lg:grid lg:grid-cols-12 lg:gap-8">
-          {/* Spatial Stage: sticky compact top on mobile, sticky right column on desktop */}
-          <div
-            aria-hidden="true"
-            className={`pointer-events-none sticky top-[65px] z-10 border-b transition-colors duration-700 lg:order-2 lg:col-span-7 lg:top-0 lg:flex lg:h-screen lg:items-center lg:justify-center lg:border-b-0 lg:bg-transparent ${
-              isDarkSpace
-                ? "border-white/10 bg-navy"
-                : currentTheme === "laboratory"
-                  ? "border-navy/10 bg-surface"
-                  : "border-navy/10 bg-white"
-            }`}
-          >
-            <div className="h-[20vh] w-full overflow-hidden sm:h-[24vh] lg:h-[84vh]">
-              <LivingFormDynamic
-                runtimeRef={runtimeRef}
-                reducedMotion={reducedMotion}
-              />
-            </div>
+        {/* Full-bleed 3D Architectural Gallery Stage */}
+        <div
+          aria-hidden="true"
+          className={`pointer-events-none sticky top-[65px] z-10 border-b transition-colors duration-700 lg:top-0 lg:h-screen lg:w-full lg:border-b-0 ${
+            isDarkSpace
+              ? "border-white/10 bg-navy"
+              : currentTheme === "laboratory"
+                ? "border-navy/10 bg-surface"
+                : "border-navy/10 bg-white"
+          }`}
+        >
+          <div className="h-[24vh] w-full overflow-hidden sm:h-[28vh] lg:h-screen">
+            <LivingFormDynamic
+              runtimeRef={runtimeRef}
+              reducedMotion={reducedMotion}
+            />
           </div>
+        </div>
 
-          {/* Editorial Narrative & Three Capability Destinations */}
-          <div className="relative z-20 px-6 sm:px-10 lg:order-1 lg:col-span-5 lg:pr-0">
+        {/* Editorial Narrative Floating Over Left Gallery Space */}
+        <div className="relative z-20 mx-auto max-w-7xl px-6 sm:px-10 lg:-mt-[100vh]">
+          <div className="lg:max-w-[42vw]">
             {AVORRIA_CHAPTERS.map((chapter) => {
               const isOpening = chapter.id === 0;
               const isClosing = chapter.id === 4;

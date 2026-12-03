@@ -139,12 +139,11 @@ def build_sculpture_positions(mode="basis", stations=68, profile_pts=24):
         n_vec = normals[i]
         b_vec = t_vec.cross(n_vec).normalized()
 
-        # Organic variable width & thickness (sleek sculptural fold)
+        # Organic variable width & thickness (sleek sculptural fold without pinching)
         env = math.sin(u * math.pi)
-        w = (0.14 + 0.34 * (env ** 0.75)) * width_scale
-        d = 0.055 + 0.095 * math.sin(u * math.pi * 0.92)
-        # Taper smoothly at base & tip
-        end_taper = min(1.0, math.sin(u * math.pi) * 2.6 + 0.14)
+        w = (0.16 + 0.34 * (env ** 0.7)) * width_scale
+        d = 0.065 + 0.095 * math.sin(u * math.pi * 0.92)
+        end_taper = min(1.0, math.sin(u * math.pi) * 2.2 + 0.22)
         w *= end_taper
         d *= end_taper
 
@@ -169,8 +168,8 @@ def build_sculpture_positions(mode="basis", stations=68, profile_pts=24):
 
 
 def create_chrome_sculpture(mat_chrome):
-    stations = 68
-    profile_pts = 24
+    stations = 108
+    profile_pts = 36
     basis_pos = build_sculpture_positions("basis", stations, profile_pts)
 
     mesh = bpy.data.meshes.new("LivingFormChromeMesh")
