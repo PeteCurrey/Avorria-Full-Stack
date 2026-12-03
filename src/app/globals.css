@@ -1,0 +1,32 @@
+@import "tailwindcss";
+@import "../styles/tokens.css";
+
+@theme inline {
+  --color-background: var(--avorria-white);
+  --color-surface: var(--avorria-surface);
+  --color-navy: var(--avorria-navy);
+  --color-charcoal: var(--avorria-charcoal);
+  --color-electric: var(--avorria-blue);
+  --color-accent: var(--avorria-orange);
+  --font-sans: var(--font-work-sans), system-ui, -apple-system, sans-serif;
+}
+
+html,
+body {
+  background-color: var(--avorria-white);
+  color: var(--avorria-navy);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
