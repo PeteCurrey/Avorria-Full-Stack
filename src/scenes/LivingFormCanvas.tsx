@@ -27,8 +27,8 @@ export default function LivingFormCanvas({
   return (
     <Canvas
       dpr={WEBGL_BUDGET.dpr}
-      camera={{ position: [0.35, 1.05, 5.35], fov: 36, near: 0.1, far: 60 }}
-      gl={{ antialias: true, alpha: true, powerPreference: "default" }}
+      camera={{ position: [-0.35, 1.12, 5.15], fov: 38, near: 0.1, far: 220 }}
+      gl={{ antialias: true, alpha: false, powerPreference: "default" }}
       onCreated={({ gl }) => {
         gl.domElement.addEventListener(
           "webglcontextlost",

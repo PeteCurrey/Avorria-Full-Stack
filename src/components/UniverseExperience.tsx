@@ -146,7 +146,15 @@ export function UniverseExperience() {
                     isOpening ? "min-h-[64vh]" : "min-h-[76vh]"
                   }`}
                 >
-                  <div className="space-y-4 sm:space-y-6">
+                  <div
+                    className={`space-y-4 sm:space-y-6 lg:p-8 lg:backdrop-blur-md ${
+                      isIntel
+                        ? "lg:bg-navy/75"
+                        : chapter.theme === "laboratory"
+                          ? "lg:bg-surface/82"
+                          : "lg:bg-white/82"
+                    }`}
+                  >
                     <p
                       className={`text-xs font-normal tracking-[0.22em] uppercase ${
                         isIntel ? "text-[#93C5FD]" : "text-electric"
