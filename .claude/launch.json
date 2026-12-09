@@ -1,0 +1,17 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "avorria-dev",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "dev:preview"],
+      "port": 3007
+    },
+    {
+      "name": "avorria-prototype",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": ["--yes", "serve", "reference/prototype", "-l", "3011"],
+      "port": 3011
+    }
+  ]
+}

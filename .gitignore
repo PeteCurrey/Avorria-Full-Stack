@@ -20,3 +20,15 @@ next-env.d.ts
 *.blend1
 *.blend2
 *.log
+.next-preview
+
+# Playwright evidence — regenerate with scripts/compare.mjs and
+# scripts/pair-sheets.mjs rather than carrying ~200 MB of PNGs.
+screenshots/
+
+# Byte-identical copies of the films in public/media. The prototype
+# server reads these paths, so they stay on disk but out of git.
+# Anchored: an unanchored `Media/` also matches public/media on a
+# case-insensitive filesystem, which would drop the shipped films.
+/Media/
+/reference/prototype/assets/*.mp4

@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About Avorria</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Manrope:wght@300;400&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/journey-poster.jpg">
+<style>
+/* VOICE: the same calm studio voice as the homepage, telling who we are and where.
+   IDEA: digital breaking into the real world. The glass monolith shatters and the camera flies over Chicago into a client's business.
+   PICTURE: the scroll-driven journey film as the hero, then real photography of both cities and the work.
+   COLOUR and TYPE: film night into chalk and white, graphite ink, ultramarine action, rose light from the film. Work Sans 200/300.
+   LAYOUT: pinned film with chapter rail, who we are, what we do, where we are, how we work, the people, one brief. */
+:root{color-scheme:dark;--bg:#05080D;--paper:#0A0F17;--ink:#E4E8EE;--mute:#8C96A3;--line:rgba(228,232,238,.14);--ultra:#3D7BFF;--rose:#9FC2FF;--live:#62F0A8;--night:#03060B;--ivory:#E4E8EE;--fd:"Cormorant Garamond",Georgia,serif;--ease:cubic-bezier(.2,.7,.1,1)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 17px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-weight:300;margin:0;line-height:1.02;text-wrap:balance;letter-spacing:-.015em;font-family:var(--fd)}h3{font-family:Manrope,sans-serif;font-weight:300;letter-spacing:-.01em}
+h2{font-size:clamp(36px,4.8vw,64px)}h3{font-size:clamp(22px,2vw,28px);font-weight:300}
+a{color:inherit}button{font:inherit}img{display:block;max-width:100%}
+.band{padding:clamp(72px,10vw,150px) max(5vw,18px)}.wrap{max-width:1280px;margin:0 auto}
+.lede{font-size:clamp(17px,1.4vw,20px);color:var(--mute);max-width:54ch}.note{font-size:13px;color:var(--mute)}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 26px;border-radius:999px;border:1px solid var(--ink);background:transparent;color:var(--ink);text-decoration:none;cursor:pointer;transition:background .5s var(--ease),color .5s var(--ease),border-color .5s}
+.btn.solid{background:var(--ultra);border-color:var(--ultra);color:#fff}.btn:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn.ghost{border-color:rgba(243,238,230,.55);color:var(--ivory);background:rgba(15,14,13,.35)}.btn.ghost:hover{background:var(--ivory);color:var(--ink)}
+:focus-visible{outline:2px solid var(--ultra);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#pre{position:fixed;inset:0;z-index:100;background:var(--night);color:var(--ivory);display:grid;place-items:center;transition:opacity .9s var(--ease),visibility .9s}
+#pre .mark{display:flex;align-items:center;gap:14px;font-size:28px;font-weight:200;opacity:0;animation:fade .9s .1s var(--ease) forwards}
+#pre .mark i,.logo i{background:linear-gradient(135deg,#CFE0FF,#3D7BFF);clip-path:polygon(50% 0,100% 100%,0 100%)}#pre .mark i{width:22px;height:19px}
+#pre .bar{position:absolute;bottom:14vh;width:min(220px,50vw);height:1px;background:rgba(243,238,230,.15);overflow:hidden}
+#pre .bar::after{content:"";position:absolute;inset:0;background:var(--rose);transform-origin:left;transform:scaleX(var(--load,0));transition:transform .4s var(--ease)}
+#pre.out{opacity:0;visibility:hidden}@keyframes fade{to{opacity:1}}
+#cur,#ring{position:fixed;left:0;top:0;pointer-events:none;z-index:90;border-radius:50%}
+#cur{width:6px;height:6px;background:#fff;mix-blend-mode:difference}
+#ring{width:38px;height:38px;border:1px solid rgba(255,255,255,.9);mix-blend-mode:difference;transition:width .4s var(--ease),height .4s var(--ease)}#ring.big{width:66px;height:66px}
+@media (hover:none){#cur,#ring{display:none}}@media (hover:hover){body,a,button,label{cursor:none}}
+nav.top{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;gap:20px;padding:20px max(5vw,18px);color:var(--ivory);transition:background .6s,color .6s,padding .6s var(--ease),border-color .6s;border-bottom:1px solid transparent}
+nav.top.solid{background:rgba(5,8,13,.78);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom-color:var(--line);padding-block:12px;color:var(--ink)}
+.logo{font-size:22px;font-weight:300;letter-spacing:.02em;text-decoration:none;display:flex;align-items:center;gap:10px}.logo i{width:17px;height:15px}
+nav.top .links{display:flex;gap:30px;margin-left:auto;font-size:15px}
+nav.top .links a{text-decoration:none;opacity:.7;transition:opacity .3s}nav.top .links a:hover,nav.top .links a[aria-current]{opacity:1}
+nav.top .btn{min-height:42px;padding:0 20px;font-size:15px}
+nav.top .play{color:inherit;border-color:currentColor;background:transparent}
+@media(max-width:820px){nav.top .links{display:none}nav.top .play{margin-left:auto}}
+@media(max-width:460px){nav.top .solid-cta{display:none}}
+</style>
+<div id="pre" aria-hidden="true"><div class="mark"><i></i>Avorria</div><div class="bar"></div></div>
+<div id="cur"></div><div id="ring"></div>
+<nav class="top" id="nav"><a class="logo" href="index.html"><i></i>Avorria</a>
+<div class="links"><a href="index.html#cap">Capabilities</a><a href="index.html#work">Work</a><a href="#how">How we work</a><a href="about.html" aria-current="page">About</a></div>
+<button class="btn play mag" id="play" type="button" aria-pressed="false">Play the film</button>
+<a class="btn solid mag solid-cta" href="index.html#contact">Start a project</a></nav>
+
+<style>
+#film{position:relative;height:900vh;background:var(--night);color:var(--ivory)}
+.stage{position:sticky;top:0;height:100svh;min-height:600px;overflow:hidden}
+.stage img.poster,.stage video{position:absolute;left:-3%;top:-3%;width:106%;height:106%;object-fit:cover;will-change:transform}
+.stage .sun{position:absolute;inset:0;mix-blend-mode:screen;pointer-events:none}
+.stage .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,14,13,.5) 0%,rgba(15,14,13,0) 24%,rgba(15,14,13,0) 50%,rgba(15,14,13,.86) 100%);pointer-events:none}
+.stage .wash{position:absolute;inset:0;background:var(--bg);opacity:0;pointer-events:none}
+.cap{position:absolute;left:max(5vw,18px);right:max(5vw,18px);bottom:clamp(88px,14vh,150px);max-width:780px;opacity:0;pointer-events:none}
+.cap.on{pointer-events:auto}
+.cap small{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--rose);margin-bottom:16px}.cap small::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--live);box-shadow:0 0 12px var(--live)}
+.cap h1,.cap h2{font-size:clamp(40px,6vw,88px);line-height:1;letter-spacing:-.03em}
+.cap p{margin:20px 0 0;font-size:clamp(16px,1.35vw,19px);color:rgba(243,238,230,.8);max-width:52ch}
+.rail{position:absolute;right:max(5vw,18px);top:50%;transform:translateY(-50%);display:grid;gap:2px;justify-items:end}
+.rail button{background:none;border:0;color:rgba(243,238,230,.45);font-size:13px;display:flex;align-items:center;gap:10px;min-height:32px;padding:0;cursor:pointer;transition:color .4s}
+.rail button i{display:block;height:1px;width:16px;background:currentColor;transition:width .5s var(--ease)}
+.rail button.on{color:var(--ivory)}.rail button.on i{width:40px;background:linear-gradient(90deg,#3D7BFF,var(--live))}
+.progress{position:absolute;left:0;bottom:0;height:2px;width:100%;background:linear-gradient(90deg,#3D7BFF,#7FB2FF 70%,var(--live));transform-origin:left;transform:scaleX(0)}
+.hint{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);margin:0;font-size:13px;color:rgba(243,238,230,.75)}
+@media(max-width:820px){.rail{display:none}.cap{bottom:80px}.hint{display:none}}
+</style>
+<section id="film" aria-label="The Avorria film: from the digital world into a real city and a real business">
+<div class="stage" id="stage">
+<img class="poster" id="poster" src="assets/journey-poster.jpg" alt="">
+<video id="jv" src="assets/journey.mp4" muted playsinline preload="auto" aria-hidden="true"></video>
+<div class="sun" id="sun"></div><div class="shade"></div>
+<div class="cap" data-a="0" data-b=".07"><small>About Avorria</small><h1>A digital studio that doesn't stay on the screen.</h1><p>Scroll to drive the camera, or play the film.</p></div>
+<div class="cap" data-a=".075" data-b=".13"><small>Most agencies stop here</small><h2>At the screen.</h2><p>A website. A dashboard. A demo behind glass.</p></div>
+<div class="cap" data-a=".135" data-b=".2"><small>Avorria</small><h2>We break through.</h2></div>
+<div class="cap" data-a=".215" data-b=".29"><small>Into the real world</small><h2>Your city. Your streets. Your customers.</h2><p>We work from Chicago and London, close to the businesses we build for.</p></div>
+<div class="cap" data-a=".31" data-b=".41"><small>One business</small><h2>Office, depot, shopfront. Connected.</h2><p>Your website, your systems and your team, joined into one estate.</p></div>
+<div class="cap" data-a=".45" data-b=".555"><small>Operations</small><h2>AI agents doing real work.</h2><p>Booking, routing, confirming, chasing. Every light is a job moving through your business.</p></div>
+<div class="cap" data-a=".6" data-b=".7"><small>Intelligence</small><h2>The whole operation, in one view.</h2><p>Live numbers from the systems we run, in one place.</p></div>
+<div class="cap" data-a=".74" data-b=".84"><small>The digital twin</small><h2>Built twice. Real and digital, in sync.</h2><p>We model your business, build it, run it, and keep the two connected.</p></div>
+<div class="cap" data-a=".875" data-b=".95"><small>Who we are</small><h2>A senior team that stays.</h2><p>Keep scrolling to meet the studio.</p></div>
+<nav class="rail" id="rail" aria-label="Film chapters"></nav>
+<p class="hint" id="hint">Scroll to drive the camera</p>
+<div class="progress" id="prog"></div>
+<div class="wash" id="wash"></div>
+</div>
+</section>
+
+<style>
+#who{background:var(--paper)}
+.who{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(32px,6vw,100px);align-items:end}
+.who p.big{font-family:var(--fd);font-size:clamp(30px,3.6vw,52px);font-weight:300;line-height:1.2;letter-spacing:-.015em;margin:0;text-wrap:balance}
+.facts{display:grid;border-top:1px solid var(--line)}
+.facts div{display:flex;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px solid var(--line);font-size:15px}
+.facts span:first-child{color:var(--mute)}
+@media(max-width:860px){.who{grid-template-columns:1fr}}
+</style>
+<section class="band" id="who"><div class="wrap who">
+<p class="big">Avorria is a senior digital studio. We design and build the websites, growth engines and AI systems behind international brands, then stay on as part of the team.</p>
+<div class="facts"><div><span>Studios</span><span>Chicago · London</span></div><div><span>Disciplines</span><span>Web · Growth · AI</span></div><div><span>Engagement</span><span>Long-term partner</span></div><div><span>Clients</span><span>UK, US &amp; Europe</span></div></div>
+</div></section>
+
+<style>
+#what{background:var(--bg)}
+.what-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:44px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;transition:transform .7s var(--ease),box-shadow .7s var(--ease)}
+.card:hover{transform:translateY(-6px);box-shadow:0 30px 60px -30px rgba(20,22,26,.25)}
+.card .ph{aspect-ratio:4/3;overflow:hidden}.card .ph img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease)}.card:hover .ph img{transform:scale(1.05)}
+.card .bd{padding:24px 24px 28px;display:grid;gap:12px}
+.card p{margin:0;font-size:15px;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips span{font-size:13px;border:1px solid var(--line);border-radius:99px;padding:4px 11px}
+@media(max-width:900px){.cards{grid-template-columns:1fr}}
+</style>
+<section class="band" id="what"><div class="wrap">
+<div class="what-head"><div><h2>What we do.</h2><p class="lede" style="margin-top:14px">Three disciplines, planned together and built by the same people.</p></div><a class="btn mag" href="index.html#cap">See the capabilities</a></div>
+<div class="cards">
+<article class="card"><div class="ph"><img src="img/cap-web.jpg" alt="Curved modern facade with a fine grid of windows" loading="lazy"></div><div class="bd"><h3>Websites &amp; platforms</h3><p>Marketing sites, commerce and the client portals behind them. Fast to load, easy to run, built to last.</p><div class="chips"><span>Corporate sites</span><span>Ecommerce</span><span>Client portals</span></div></div></article>
+<article class="card"><div class="ph"><img src="img/cap-growth.jpg" alt="Person reviewing performance data on a laptop" loading="lazy"></div><div class="bd"><h3>Growth &amp; search</h3><p>Technical SEO, AI answer visibility and conversion work, so the right buyers find you and act.</p><div class="chips"><span>Technical SEO</span><span>AI visibility</span><span>Conversion</span></div></div></article>
+<article class="card"><div class="ph"><img src="img/cap-ai.jpg" alt="Blue and clear glass forms arranged on white" loading="lazy"></div><div class="bd"><h3>AI systems</h3><p>Agents and automations wired into how your business actually runs, with your team in control.</p><div class="chips"><span>Agents</span><span>Automation</span><span>Internal tools</span></div></div></article>
+</div></div></section>
+
+<style>
+#where{background:var(--paper)}
+.where{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:stretch}
+.where .copy{display:flex;flex-direction:column;justify-content:space-between;gap:24px;padding-right:clamp(0px,2vw,24px)}
+.city{position:relative;margin:0;border-radius:22px;overflow:hidden;aspect-ratio:4/5}
+.city img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.6s var(--ease)}.city:hover img{transform:scale(1.05)}
+.city figcaption{position:absolute;left:16px;right:16px;bottom:16px;padding:16px 18px;border-radius:16px;background:rgba(5,8,13,.62);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.city figcaption b{font-weight:200;font-size:28px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.city figcaption span{font-size:14px;color:var(--mute)}
+@media(max-width:900px){.where{grid-template-columns:1fr 1fr}.where .copy{grid-column:1/-1}}@media(max-width:560px){.where{grid-template-columns:1fr}}
+</style>
+<section class="band" id="where"><div class="wrap where">
+<div class="copy"><div><h2>Where we are.</h2><p class="lede" style="margin-top:16px">Two studios, one team. Chicago looks after North America, London looks after the UK and Europe, and both work on the same projects with the same people.</p></div>
+<p class="note">Local times are live.</p></div>
+<figure class="city"><img src="img/chicago.jpg" alt="Chicago skyline at sunset" loading="lazy"><figcaption><div>Chicago<br><span>North America</span></div><b data-tz="America/Chicago">--:--</b></figcaption></figure>
+<figure class="city"><img src="img/london.jpg" alt="The City of London across the Thames" loading="lazy"><figcaption><div>London<br><span>UK &amp; Europe</span></div><b data-tz="Europe/London">--:--</b></figcaption></figure>
+</div></section>
+
+<style>
+#how{background:var(--bg)}
+.p-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:48px}
+.p{background:var(--paper);border-radius:20px;padding:26px 24px 28px;border:1px solid var(--line)}
+.p i{display:block;width:10px;height:10px;border-radius:50%;margin-bottom:28px;background:var(--live);box-shadow:0 0 14px var(--live)}
+.p p{margin:10px 0 0;font-size:15px;color:var(--mute)}
+@media(max-width:980px){.p-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.p-grid{grid-template-columns:1fr}}
+</style>
+<section class="band" id="how"><div class="wrap">
+<h2>How we work.</h2>
+<p class="lede" style="margin-top:16px">Launch is the start of the work, not the end of it. The people who build your platform are the ones who look after it, grow it and add to it.</p>
+<div class="p-grid">
+<div class="p"><i></i><h3>In your channels</h3><p>We join your Slack or Teams and work in the open with your people.</p></div>
+<div class="p"><i></i><h3>One roadmap</h3><p>Web, growth and AI planned together, reviewed with you every month.</p></div>
+<div class="p"><i></i><h3>Senior hands</h3><p>The team you meet is the team that builds. No hand-offs to juniors.</p></div>
+<div class="p"><i></i><h3>You own it all</h3><p>Code, accounts, data and models are yours from the first day.</p></div>
+</div></div></section>
+
+<style>
+#people{background:var(--paper)}
+.ppl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:44px}
+.person{border-top:1px solid var(--line);padding-top:20px;display:grid;gap:10px}
+.person .av{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:var(--paper);border:1px solid var(--line);font-size:20px;color:var(--mute)}
+.person small{color:var(--mute);font-size:14px}.person p{margin:0;font-size:15px;color:var(--mute)}
+.person.tbc{opacity:.55}
+@media(max-width:860px){.ppl{grid-template-columns:1fr}}
+</style>
+<section class="band" id="people"><div class="wrap">
+<h2>The people you'll work with.</h2>
+<div class="ppl">
+<div class="person"><div class="av">PC</div><h3>Pete Currey</h3><small>Founder</small><p>More than 20 years founding and running businesses across facilities management, distribution and digital. Built the CAFM platform, garage and dealer management systems behind them.</p></div>
+<div class="person tbc"><div class="av">—</div><h3>Team member</h3><small>Role to confirm</small><p>One line on what they build.</p></div>
+<div class="person tbc"><div class="av">—</div><h3>Team member</h3><small>Role to confirm</small><p>One line on what they build.</p></div>
+</div>
+<p class="note" style="margin-top:16px">Team profiles to be added.</p>
+</div></section>
+
+<style>
+#cta{background:radial-gradient(80% 120% at 50% 100%,rgba(61,123,255,.22),transparent 60%),var(--night);color:var(--ivory);text-align:center}
+#cta .wrap{max-width:820px;display:grid;gap:24px;justify-items:center}
+#cta p{margin:0;color:rgba(243,238,230,.75);font-size:18px}
+footer{padding:40px max(5vw,18px);display:grid;grid-template-columns:1fr auto;gap:16px 32px;font-size:14px;color:var(--mute);border-top:1px solid var(--line);background:var(--bg)}
+footer .credit{grid-column:1/-1;font-size:12px}
+@media(max-width:860px){footer{grid-template-columns:1fr}}
+</style>
+<section class="band" id="cta"><div class="wrap">
+<h2>Digital work, landed in the real world.</h2>
+<p>Tell us what you're building. A partner replies within one working day.</p>
+<a class="btn solid mag" href="index.html#contact">Start a project</a>
+</div></section>
+<footer><span>Avorria · Chicago · London</span><span><a href="index.html">Home</a> · Working draft, December 2026</span>
+<span class="credit">Journey film generated for Avorria. Photography via Unsplash.</span></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches,fine=matchMedia('(hover: hover)').matches;
+const hasG=typeof gsap!=='undefined'&&typeof ScrollTrigger!=='undefined';if(hasG)gsap.registerPlugin(ScrollTrigger);
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),ease=t=>t*t*(3-2*t),seg=(p,a,b)=>clamp((p-a)/(b-a));
+let lenis=null;
+try{if(!RM&&typeof Lenis!=='undefined'&&hasG){lenis=new Lenis({lerp:.085});lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0)}}catch(e){lenis=null}
+const goTo=(y,imm)=>{if(lenis)lenis.scrollTo(y,{duration:imm?0:1.4,immediate:!!imm});else scrollTo({top:y,behavior:(RM||imm)?'auto':'smooth'})};
+$$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const t=$(a.getAttribute('href'));if(t){e.preventDefault();goTo(t.getBoundingClientRect().top+scrollY)}}));
+
+const nav=$('#nav'),film=$('#film');
+const onNav=()=>nav.classList.toggle('solid',scrollY>film.offsetHeight-innerHeight*.9);addEventListener('scroll',onNav,{passive:true});onNav();
+
+const cur=$('#cur'),ring=$('#ring'),m={x:innerWidth/2,y:innerHeight/2},rp={x:m.x,y:m.y};
+addEventListener('pointermove',e=>{m.x=e.clientX;m.y=e.clientY;cur.style.transform=`translate(${m.x-3}px,${m.y-3}px)`},{passive:true});
+(function rl(){rp.x+=(m.x-rp.x)*.15;rp.y+=(m.y-rp.y)*.15;ring.style.transform=`translate(${rp.x}px,${rp.y}px) translate(-50%,-50%)`;requestAnimationFrame(rl)})();
+$$('a,button').forEach(el=>{el.addEventListener('pointerenter',()=>ring.classList.add('big'));el.addEventListener('pointerleave',()=>ring.classList.remove('big'))});
+if(fine&&!RM)$$('.mag').forEach(b=>{b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.22}px,${(e.clientY-r.top-r.height/2)*.3}px)`});b.addEventListener('pointerleave',()=>{b.style.transition='transform .7s cubic-bezier(.3,1.5,.4,1),background .5s,color .5s';b.style.transform='';setTimeout(()=>b.style.transition='',700)})});
+
+/* ---------- FILM ---------- */
+const v=$('#jv'),poster=$('#poster'),caps=$$('#film .cap'),wash=$('#wash'),prog=$('#prog'),hint=$('#hint'),rail=$('#rail'),sun=$('#sun'),playB=$('#play');
+const CH=[['Digital',0],['Breakthrough',.075],['Real world',.215],['Operations',.45],['Intelligence',.6],['Twin',.74],['Who we are',.875]];
+const span=()=>film.offsetHeight-innerHeight;
+CH.forEach(c=>{const b=document.createElement('button');b.type='button';b.innerHTML=c[0]+'<i></i>';b.addEventListener('click',()=>{stop();goTo(film.offsetTop+(c[1]+.005)*span())});rail.append(b)});
+const rb=[...rail.children];
+let dur=41.4,tgt=0,curT=0,ready=false,playing=false,pm={x:50,y:40,tx:50,ty:40};
+const filmP=()=>clamp(-film.getBoundingClientRect().top/span());
+v.addEventListener('loadedmetadata',()=>{dur=v.duration||dur});
+v.addEventListener('loadeddata',()=>{ready=true;poster.style.transition='opacity .6s';poster.style.opacity=0});
+try{v.load()}catch(e){}
+function stop(){if(!playing)return;playing=false;v.pause();playB.setAttribute('aria-pressed','false');playB.textContent='Play the film'}
+playB.addEventListener('click',()=>{
+  if(playing){stop();return}
+  let p=filmP();if(p>.97||scrollY>film.offsetTop+span()){p=0;goTo(film.offsetTop,true)}
+  try{v.currentTime=p*dur}catch(e){}
+  playing=true;playB.setAttribute('aria-pressed','true');playB.textContent='Pause the film';
+  v.play().catch(stop)});
+v.addEventListener('ended',stop);
+['wheel','touchstart','keydown'].forEach(ev=>addEventListener(ev,e=>{if(playing&&!(ev==='keydown'&&e.target===playB))stop()},{passive:true}));
+addEventListener('pointermove',e=>{pm.tx=e.clientX/innerWidth*100;pm.ty=e.clientY/innerHeight*100},{passive:true});
+function frame(){
+  let p;
+  if(playing){p=clamp(v.currentTime/dur);curT=tgt=v.currentTime;goTo(film.offsetTop+p*span(),true)}
+  else{p=filmP();tgt=p*(dur-.05);curT+=(tgt-curT)*(RM?1:.14);if(ready&&!v.seeking&&Math.abs(v.currentTime-curT)>.02){try{v.currentTime=curT}catch(e){}}}
+  caps.forEach(c=>{const a=+c.dataset.a,b=+c.dataset.b,o=a===0?1-seg(p,b-.015,b):Math.min(seg(p,a,a+.015),1-seg(p,b-.015,b));c.style.opacity=o.toFixed(3);c.style.transform=`translateY(${((1-o)*22).toFixed(1)}px)`;c.classList.toggle('on',o>.5)});
+  let ci=0;CH.forEach((c,i)=>{if(p>=c[1]-.003)ci=i});rb.forEach((b,i)=>b.classList.toggle('on',i===ci));
+  prog.style.transform=`scaleX(${p.toFixed(4)})`;hint.style.opacity=(1-seg(p,.005,.03)).toFixed(2);
+  wash.style.opacity=ease(seg(p,.955,1)).toFixed(3);
+  pm.x+=(pm.tx-pm.x)*.06;pm.y+=(pm.ty-pm.y)*.06;
+  sun.style.background=`radial-gradient(520px circle at ${pm.x.toFixed(1)}% ${pm.y.toFixed(1)}%,rgba(246,214,204,.2),rgba(231,189,184,.05) 40%,transparent 70%)`;
+  const tr=`translate(${((50-pm.x)*.25).toFixed(1)}px,${((50-pm.y)*.18).toFixed(1)}px)`;v.style.transform=tr;poster.style.transform=tr;
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+
+/* times */
+const fmt=tz=>new Intl.DateTimeFormat('en-GB',{timeZone:tz,hour:'2-digit',minute:'2-digit',hour12:false});
+const times=()=>{const n=new Date();$$('[data-tz]').forEach(el=>el.textContent=fmt(el.dataset.tz).format(n))};times();setInterval(times,30000);
+
+/* boot */
+const pre=$('#pre');let ld=0;const bump=x=>{ld=Math.max(ld,x);pre.style.setProperty('--load',ld)};bump(.15);
+v.addEventListener('progress',()=>{try{if(v.buffered.length&&v.duration)bump(.15+.85*v.buffered.end(v.buffered.length-1)/v.duration)}catch(e){}});
+const done=()=>{bump(1);setTimeout(()=>pre.classList.add('out'),350)};
+v.addEventListener('loadeddata',()=>setTimeout(done,700),{once:true});setTimeout(done,3500);
+if(hasG&&!RM){
+  gsap.from('#film .cap[data-a="0"] > *',{y:34,opacity:0,duration:1.4,stagger:.12,delay:.9,ease:'expo.out'});
+  $$('.band h2, .lede, .big, .facts div, .card, .city, .p, .person').forEach(el=>gsap.from(el,{y:50,opacity:0,duration:1.4,ease:'expo.out',scrollTrigger:{trigger:el,start:'top 92%'}}));
+  setTimeout(()=>ScrollTrigger.refresh(),1500);
+}
+}
+</script>
+</body>
+</html>

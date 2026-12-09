@@ -1,8 +1,48 @@
+/* ============================================================
+   AVORRIA — Nocturne design tokens
+   Direction: "Avorria Final Direction" (Concept C1.2, polished)
+
+   VOICE   an exclusive, calm, technically fearless studio
+   IDEA    a transatlantic signal: Chicago and London on one line of light
+   COLOUR  graphite night, ivory light, a cool blue signal, warm brass accent
+   TYPE    Cormorant Garamond display (light), Manrope text (light) — never bold
+   ============================================================ */
+
 :root {
-  --avorria-white: #ffffff;
-  --avorria-surface: #f8f9fa;
-  --avorria-navy: #0b132b;
-  --avorria-charcoal: #1c2541;
-  --avorria-blue: #0052ff;
-  --avorria-orange: #ff5a1f;
+  color-scheme: dark;
+
+  /* ---- Surfaces ---- */
+  --bg: #05080d;
+  --bg-2: #0a0f17;
+  --bg-3: #0d131d;
+  --bg-sunk: #03060b;
+  --panel: #080c13;
+
+  /* ---- Ink ---- */
+  --ink: #e4e8ee;
+  --ink-dim: #c6cdd7;
+  --ink-soft: #b9c1cc;
+  --mute: #8c96a3;
+  --line: rgba(228, 232, 238, 0.14);
+  --line-strong: rgba(228, 232, 238, 0.28);
+
+  /* ---- Signal ---- */
+  --signal: #9fc2ff;        /* the cool transatlantic line of light */
+  --signal-deep: #3d7bff;
+  --signal-pale: #dde8ff;
+  --brass: #d8a58c;         /* warm counterpoint, used sparingly */
+  --brass-pale: #f0d7ca;
+  --live: #62f0a8;          /* "in the studio" status only */
+
+  /* ---- Type ---- */
+  --f-display: "Cormorant Garamond", "Iowan Old Style", Georgia, serif;
+  --f-text: var(--font-manrope), "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* ---- Motion ---- */
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* ---- Measure ---- */
+  --pad: max(5vw, 20px);
+  --nav-h: 80px;
 }
